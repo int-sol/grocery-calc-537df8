@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3eee6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Groceries">
+<meta name="description" content="Turn meal photos into a shopping list scaled to a daily calorie target. For Sung Jae Lee in Seoul.">
+<meta name="format-detection" content="telephone=no">
+<title>Groceries for Sung Jae</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <div id="view-plan">
+    <header class="hero">
+      <p class="eyebrow">Seoul</p>
+      <h1>Groceries for Sung Jae</h1>
+      <p class="lede">Pick meals. Get a list in grams and pieces.</p>
+    </header>
+
+    <section class="panel" aria-label="Calorie target and period">
+      <div class="cal">
+        <button type="button" class="icon-btn bump" data-delta="-50" aria-label="Lower calories by 50">−</button>
+        <label class="cal-field">
+          <span class="cal-label">Daily calories</span>
+          <input class="cal-input" id="calories" inputmode="numeric" min="1000" max="4000" step="50" value="1650" aria-label="Daily calories">
+        </label>
+        <button type="button" class="icon-btn bump" data-delta="50" aria-label="Raise calories by 50">+</button>
+      </div>
+      <div class="periods" role="group" aria-label="Shopping period">
+        <button type="button" class="period" data-days="1">1 day</button>
+        <button type="button" class="period" data-days="7">1 week</button>
+        <button type="button" class="period" data-days="14">2 weeks</button>
+        <button type="button" class="period" data-days="30" aria-label="1 month, 30 days">1 month</button>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="Meal groups">
+      <a href="#sec-breakfast">Breakfast</a>
+      <a href="#sec-snack">Snack</a>
+      <a href="#sec-lunch">Lunch</a>
+      <a href="#sec-dinner">Dinner</a>
+    </nav>
+
+    <div class="preview" aria-live="polite">
+      <p id="preview"></p>
+      <div class="row-actions">
+        <button type="button" class="text-btn" id="suggest">Use suggested meals</button>
+        <button type="button" class="text-btn" id="clear">Clear picks</button>
+      </div>
+    </div>
+
+    <label class="search">
+      <span class="sr-only">Search meals</span>
+      <input id="search" type="search" placeholder="Search meals" enterkeyhint="search" autocomplete="off">
+    </label>
+
+    <section class="section" id="sec-breakfast">
+      <div class="section-title"><h2>Breakfast</h2><span class="pill" id="count-breakfast"></span></div>
+      <p class="section-note" id="note-breakfast"></p>
+      <div class="grid" id="grid-breakfast"></div>
+    </section>
+    <section class="section" id="sec-snack">
+      <div class="section-title"><h2>Snack</h2><span class="pill" id="count-snack"></span></div>
+      <p class="section-note" id="note-snack"></p>
+      <div class="grid" id="grid-snack"></div>
+    </section>
+    <section class="section" id="sec-lunch">
+      <div class="section-title"><h2>Lunch</h2><span class="pill" id="count-lunch"></span></div>
+      <p class="section-note" id="note-lunch"></p>
+      <div class="grid" id="grid-lunch"></div>
+    </section>
+    <section class="section" id="sec-dinner">
+      <div class="section-title"><h2>Dinner</h2><span class="pill" id="count-dinner"></span></div>
+      <p class="section-note" id="note-dinner"></p>
+      <div class="grid" id="grid-dinner"></div>
+    </section>
+
+    <p class="foot">Nothing you pick is uploaded. It stays on this phone. Salt, pepper, and chili flakes are not on the list. Meat is raw weight, grains are dry, tuna and chickpeas are drained.</p>
+  </div>
+
+  <div id="view-list" hidden>
+    <div class="list-head">
+      <button type="button" class="text-btn" id="back">‹ Edit meals</button>
+    </div>
+    <div id="list-root"></div>
+  </div>
+
+  <div class="bar" id="bar"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+<noscript><p class="lede" style="padding:16px">Turn on JavaScript to build the list. The page stays on your phone.</p></noscript>
+<script src="js/data.js" defer></script>
+<script src="js/calc.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
